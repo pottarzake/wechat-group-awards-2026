@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>童乔俱乐部 2026 群聊颁奖典礼</title>
 <style>
 :root{
@@ -95,6 +95,39 @@ tbody tr:first-child td{background:rgba(156,107,34,.08)}
 .roster td{white-space:normal}
 .roster .badges{min-width:280px}
 .roster .name{min-width:110px}
+
+/* ---------- 背景音乐 ---------- */
+.music-dock{position:fixed;top:20px;right:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.music-btn{position:relative;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 17px 0 10px;border-radius:999px;cursor:pointer;font:inherit;font-size:12.5px;letter-spacing:.12em;color:var(--gold2);border:1px solid rgba(156,107,34,.30);background:linear-gradient(160deg,rgba(255,253,248,.95),rgba(249,241,229,.86));box-shadow:0 10px 30px rgba(80,55,25,.16),inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.music-btn:hover{transform:translateY(-1px);border-color:rgba(156,107,34,.52);box-shadow:0 14px 36px rgba(80,55,25,.2),inset 0 1px 0 rgba(255,255,255,.85)}
+.music-btn:active{transform:translateY(0) scale(.97)}
+.music-btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.music-btn::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px solid rgba(156,107,34,.4);opacity:0;pointer-events:none;animation:music-halo 3.2s ease-out infinite}
+.music-dock.touched .music-btn::before{animation:none;opacity:0}
+@keyframes music-halo{0%{opacity:0;transform:scale(.97)}26%{opacity:.75}100%{opacity:0;transform:scale(1.16)}}
+.music-disc{position:relative;flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff8ea;background:radial-gradient(circle at 34% 28%,#c1903a,#8a5a12 62%,#6d4610);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 6px rgba(80,55,25,.3)}
+.music-disc svg{width:15px;height:15px}
+.music-dock.playing .music-disc{animation:music-spin 6s linear infinite}
+@keyframes music-spin{to{transform:rotate(360deg)}}
+.music-bars{display:none;align-items:flex-end;gap:2px;height:14px;margin-right:1px}
+.music-dock.playing .music-bars{display:inline-flex}
+.music-bars i{width:2.5px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--rose));height:5px;animation:music-eq .9s ease-in-out infinite}
+.music-bars i:nth-child(2){animation-delay:.18s}
+.music-bars i:nth-child(3){animation-delay:.36s}
+.music-bars i:nth-child(4){animation-delay:.09s}
+@keyframes music-eq{0%,100%{height:4px}50%{height:14px}}
+.music-vol{display:flex;align-items:center;gap:9px;padding:7px 13px;border-radius:999px;border:1px solid rgba(156,107,34,.20);background:linear-gradient(160deg,rgba(255,253,248,.94),rgba(249,241,229,.85));box-shadow:0 8px 24px rgba(80,55,25,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.music-dock:hover .music-vol,.music-dock:focus-within .music-vol{opacity:1;transform:none;pointer-events:auto}
+.music-vol svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto}
+.music-vol input{--fill:70%;-webkit-appearance:none;appearance:none;width:96px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--fill),rgba(90,65,35,.16) var(--fill));outline:none;cursor:pointer}
+.music-vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#fffaf0;border:2px solid var(--gold);box-shadow:0 1px 4px rgba(80,55,25,.3)}
+.music-vol input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fffaf0;border:2px solid var(--gold);box-shadow:0 1px 4px rgba(80,55,25,.3)}
+.music-toast{align-self:flex-end;max-width:260px;font-size:11.5px;line-height:1.5;color:#5d3a43;background:rgba(255,248,240,.96);border:1px solid rgba(169,79,104,.30);padding:7px 12px;border-radius:12px;box-shadow:0 10px 26px rgba(80,55,25,.16);opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.music-toast.show{opacity:1;transform:none}
+@media (hover:none){.music-vol{display:none}}
+@media(max-width:520px){.music-dock{top:12px;right:12px}.music-btn{height:42px;padding:0 13px 0 8px;gap:6px}.music-label{display:none}.music-toast{max-width:220px}}
+@media(prefers-reduced-motion:reduce){.music-btn::before{display:none}.music-dock.playing .music-disc{animation:none}.music-bars i{animation:none;height:8px}}
+
 @media(max-width:860px){
   .grid.three,.grid.two{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -874,6 +907,131 @@ tbody tr:first-child td{background:rgba(156,107,34,.08)}
     <p class="finale">—— 明年今日，再看谁还在凌晨三点说话 ——</p>
   </div>
 </div>
+
+<div class="music-dock" id="musicDock">
+  <button class="music-btn" id="musicBtn" type="button" aria-label="播放背景音乐" aria-pressed="false" title="播放 / 暂停背景音乐">
+    <span class="music-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <div class="music-vol">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor" stroke="none"/><path d="M15.2 8.6a4.6 4.6 0 0 1 0 6.8"/><path d="M17.8 6a8.2 8.2 0 0 1 0 12"/></svg>
+    <input id="musicRange" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="背景音乐音量">
+  </div>
+  <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
+  <audio id="musicAudio" preload="none"></audio>
+</div>
+
+<script>
+(function(){
+  /* 音乐清单：把音频文件放进 music/ 文件夹，改这里的路径即可；多首会按顺序播放 */
+  var TRACKS = [
+    { src: "music/bgm.mp3", title: "哈基米FM · 啊↑~~~" }
+  ];
+
+  var audio  = document.getElementById("musicAudio");
+  var btn    = document.getElementById("musicBtn");
+  var dock   = document.getElementById("musicDock");
+  var range  = document.getElementById("musicRange");
+  var toast  = document.getElementById("musicToast");
+
+  var idx = 0, playing = false, fadeRAF = 0, toastTimer = 0;
+  var volume = 0.7;
+  try {
+    var saved = parseFloat(localStorage.getItem("awards-music-volume"));
+    if (!isNaN(saved) && saved >= 0 && saved <= 1) volume = saved;
+  } catch (e) {}
+  range.value = volume;
+  audio.volume = volume;
+  audio.loop = TRACKS.length === 1;
+
+  function paintRange(){
+    range.style.setProperty("--fill", Math.round(range.value * 100) + "%");
+  }
+  paintRange();
+
+  function loadTrack(i){
+    idx = i;
+    audio.src = TRACKS[i].src;
+    audio.load();
+    btn.title = TRACKS[i].title;
+  }
+
+  function syncUI(){
+    dock.classList.toggle("playing", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
+  }
+
+  function fadeTo(target, ms, done){
+    cancelAnimationFrame(fadeRAF);
+    var from = audio.volume, t0 = performance.now();
+    function step(now){
+      var p = Math.min(1, (now - t0) / Math.max(1, ms));
+      audio.volume = Math.min(1, Math.max(0, from + (target - from) * p));
+      if (p < 1) fadeRAF = requestAnimationFrame(step);
+      else if (done) done();
+    }
+    fadeRAF = requestAnimationFrame(step);
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4000);
+  }
+
+  function startMusic(){
+    if (!audio.src) loadTrack(idx);
+    playing = true; syncUI();
+    audio.volume = 0;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function(){ fadeTo(volume, 600); })
+       .catch(function(){
+          playing = false; syncUI();
+          audio.volume = volume;
+          showToast("还没找到音乐文件：把音乐放到 music/bgm.mp3 就能播放");
+       });
+    } else {
+      fadeTo(volume, 600);
+    }
+  }
+
+  function stopMusic(){
+    playing = false; syncUI();
+    fadeTo(0, 380, function(){ audio.pause(); audio.volume = volume; });
+  }
+
+  btn.addEventListener("click", function(){
+    dock.classList.add("touched");
+    playing ? stopMusic() : startMusic();
+  });
+
+  audio.addEventListener("ended", function(){
+    if (!playing) return;
+    var next = (idx + 1) % TRACKS.length;
+    loadTrack(next);
+    audio.volume = 0;
+    audio.play().then(function(){ fadeTo(volume, 600); })
+      .catch(function(){ playing = false; syncUI(); audio.volume = volume; });
+  });
+
+  audio.addEventListener("error", function(){
+    if (playing && !audio.src) { playing = false; syncUI(); }
+  });
+
+  range.addEventListener("input", function(){
+    volume = parseFloat(range.value);
+    if (playing) { cancelAnimationFrame(fadeRAF); audio.volume = volume; }
+    paintRange();
+    try { localStorage.setItem("awards-music-volume", String(volume)); } catch (e) {}
+  });
+
+  syncUI();
+})();
+</script>
 
 </body>
 </html>
